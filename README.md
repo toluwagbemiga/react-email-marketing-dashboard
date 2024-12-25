@@ -1,46 +1,192 @@
-# Getting Started with Create React App
+# Email Marketing Dashboard
 
-This project was bootstrapped with [Create React App](https://github.com/facebook/create-react-app).
+A modern React-based dashboard for managing email marketing campaigns, built with TypeScript and Tailwind CSS.
+
+## Features
+
+- **Authentication**: Login and registration with JWT tokens
+- **Dashboard**: Overview of campaigns, subscribers, mailing lists, and templates
+- **Campaign Management**: Create, edit, and send email campaigns
+- **Subscriber Management**: Add, edit, and manage subscribers with filtering and search
+- **Mailing Lists**: Organize subscribers into targeted lists
+- **Template Management**: Create and manage email templates (public and private)
+- **Backend Switching**: Support for both Laravel and NestJS backends
+- **Responsive Design**: Mobile-friendly interface with Tailwind CSS
+
+## Tech Stack
+
+- **Frontend**: React 18 with TypeScript
+- **Styling**: Tailwind CSS
+- **Routing**: React Router DOM
+- **Icons**: Lucide React
+- **HTTP Client**: Axios
+- **State Management**: React Context API
+
+## Getting Started
+
+### Prerequisites
+
+- Node.js 16+ and npm
+- Running backend (Laravel or NestJS)
+
+### Installation
+
+1. Install dependencies:
+```bash
+npm install
+```
+
+2. Create environment file:
+```bash
+cp .env.example .env
+```
+
+3. Configure environment variables:
+```env
+REACT_APP_API_URL=http://localhost:8000/api  # Laravel backend
+# OR
+REACT_APP_API_URL=http://localhost:3001      # NestJS backend
+```
+
+4. Start the development server:
+```bash
+npm start
+```
+
+The application will be available at `http://localhost:3000`.
+
+## Backend Integration
+
+This dashboard is designed to work with both Laravel and NestJS backends:
+
+### Laravel Backend
+- Base URL: `http://localhost:8000/api`
+- Authentication: Laravel Sanctum
+- Database: SQLite/MySQL
+
+### NestJS Backend
+- Base URL: `http://localhost:3001`
+- Authentication: JWT with Passport
+- Database: In-memory (for demo)
+
+You can switch between backends using the dropdown in the dashboard header.
+
+## API Endpoints
+
+The dashboard expects the following API endpoints:
+
+### Authentication
+- `POST /auth/login` - User login
+- `POST /auth/register` - User registration
+- `POST /auth/logout` - User logout
+
+### Campaigns
+- `GET /campaigns` - List campaigns
+- `POST /campaigns` - Create campaign
+- `GET /campaigns/:id` - Get campaign
+- `PUT /campaigns/:id` - Update campaign
+- `DELETE /campaigns/:id` - Delete campaign
+- `POST /campaigns/:id/send` - Send campaign
+
+### Subscribers
+- `GET /subscribers` - List subscribers (with filtering)
+- `POST /subscribers` - Create subscriber
+- `GET /subscribers/:id` - Get subscriber
+- `PUT /subscribers/:id` - Update subscriber
+- `DELETE /subscribers/:id` - Delete subscriber
+- `POST /subscribers/:id/unsubscribe` - Unsubscribe
+
+### Mailing Lists
+- `GET /mailing-lists` - List mailing lists
+- `POST /mailing-lists` - Create mailing list
+- `GET /mailing-lists/:id` - Get mailing list
+- `PUT /mailing-lists/:id` - Update mailing list
+- `DELETE /mailing-lists/:id` - Delete mailing list
+
+### Templates
+- `GET /templates` - List templates
+- `POST /templates` - Create template
+- `GET /templates/:id` - Get template
+- `PUT /templates/:id` - Update template
+- `DELETE /templates/:id` - Delete template
+- `POST /templates/:id/duplicate` - Duplicate template
+
+## Project Structure
+
+```
+src/
+├── components/          # Reusable UI components
+│   └── Layout.tsx      # Main layout with navigation
+├── contexts/           # React contexts
+│   └── AuthContext.tsx # Authentication context
+├── pages/              # Page components
+│   ├── Dashboard.tsx   # Main dashboard
+│   ├── Login.tsx       # Login page
+│   ├── Register.tsx    # Registration page
+│   ├── Campaigns.tsx   # Campaign management
+│   ├── Subscribers.tsx # Subscriber management
+│   ├── MailingLists.tsx # Mailing list management
+│   └── Templates.tsx   # Template management
+├── services/           # API services
+│   └── api.ts         # API client with axios
+├── types/              # TypeScript type definitions
+│   └── index.ts       # Shared types
+├── App.tsx            # Main app component with routing
+└── index.tsx          # App entry point
+```
 
 ## Available Scripts
 
-In the project directory, you can run:
+- `npm start` - Start development server
+- `npm run build` - Build for production
+- `npm test` - Run tests
+- `npm run eject` - Eject from Create React App
 
-### `npm start`
+## Features in Detail
 
-Runs the app in the development mode.\
-Open [http://localhost:3000](http://localhost:3000) to view it in the browser.
+### Authentication
+- JWT-based authentication with automatic token refresh
+- Protected routes that redirect to login
+- User context for managing auth state
 
-The page will reload if you make edits.\
-You will also see any lint errors in the console.
+### Dashboard
+- Real-time statistics and metrics
+- Quick action buttons for common tasks
+- Recent activity feed
+- Backend switching capability
 
-### `npm test`
+### Campaign Management
+- Create and edit email campaigns
+- Send campaigns to mailing lists
+- Track open rates and click rates
+- Campaign status management (draft, sent, scheduled)
 
-Launches the test runner in the interactive watch mode.\
-See the section about [running tests](https://facebook.github.io/create-react-app/docs/running-tests) for more information.
+### Subscriber Management
+- Add subscribers individually or via import
+- Search and filter subscribers
+- Tag management
+- Unsubscribe handling
+- Custom fields support
 
-### `npm run build`
+### Mailing Lists
+- Create targeted subscriber lists
+- View subscriber counts
+- List management and organization
 
-Builds the app for production to the `build` folder.\
-It correctly bundles React in production mode and optimizes the build for the best performance.
+### Templates
+- Create reusable email templates
+- Public and private template sharing
+- Template duplication
+- Rich content support
 
-The build is minified and the filenames include the hashes.\
-Your app is ready to be deployed!
+## Contributing
 
-See the section about [deployment](https://facebook.github.io/create-react-app/docs/deployment) for more information.
+1. Fork the repository
+2. Create a feature branch
+3. Make your changes
+4. Add tests if applicable
+5. Submit a pull request
 
-### `npm run eject`
+## License
 
-**Note: this is a one-way operation. Once you `eject`, you can’t go back!**
-
-If you aren’t satisfied with the build tool and configuration choices, you can `eject` at any time. This command will remove the single build dependency from your project.
-
-Instead, it will copy all the configuration files and the transitive dependencies (webpack, Babel, ESLint, etc) right into your project so you have full control over them. All of the commands except `eject` will still work, but they will point to the copied scripts so you can tweak them. At this point you’re on your own.
-
-You don’t have to ever use `eject`. The curated feature set is suitable for small and middle deployments, and you shouldn’t feel obligated to use this feature. However we understand that this tool wouldn’t be useful if you couldn’t customize it when you are ready for it.
-
-## Learn More
-
-You can learn more in the [Create React App documentation](https://facebook.github.io/create-react-app/docs/getting-started).
-
-To learn React, check out the [React documentation](https://reactjs.org/).
+This project is licensed under the MIT License.
